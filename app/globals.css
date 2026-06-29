@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Mengaktifkan Dark Mode berbasis class (untuk next-themes) di Tailwind v4 */
+@custom-variant dark (&:is(.dark *));
