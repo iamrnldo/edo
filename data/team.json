@@ -1,20 +1,5 @@
 [
-  {
-    "id": "1",
-    "name": "Budi Santoso",
-    "role": "CEO & Founder",
-    "bio": "Berpengalaman 10 tahun di industri teknologi dan memimpin berbagai startup sukses."
-  },
-  {
-    "id": "2",
-    "name": "Siti Aminah",
-    "role": "Chief Technology Officer",
-    "bio": "Ahli dalam arsitektur cloud, skalabilitas, dan pengembangan web modern."
-  },
-  {
-    "id": "3",
-    "name": "Andi Darmawan",
-    "role": "Lead UI/UX Designer",
-    "bio": "Spesialis dalam menciptakan perjalanan dan pengalaman pengguna yang luar biasa."
-  }
+  {"id": "1", "name": "Budi Santoso", "role": "CEO & Founder", "bio": "10 tahun di industri teknologi."},
+  {"id": "2", "name": "Siti Aminah", "role": "CTO", "bio": "Ahli arsitektur cloud & skalabilitas."},
+  {"id": "3", "name": "Andi Darmawan", "role": "Lead UI/UX", "bio": "Spesialis pengalaman pengguna."}
 ]

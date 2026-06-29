@@ -1,17 +1,5 @@
 [
-  {
-    "id": "1",
-    "title": "Web Development",
-    "description": "Kami membangun website modern, cepat, dan responsif menggunakan teknologi terbaru."
-  },
-  {
-    "id": "2",
-    "title": "Mobile App Development",
-    "description": "Pembuatan aplikasi mobile iOS dan Android yang user-friendly untuk bisnis Anda."
-  },
-  {
-    "id": "3",
-    "title": "UI/UX Design",
-    "description": "Desain antarmuka yang intuitif dan estetis untuk meningkatkan pengalaman pengguna."
-  }
+  {"id": "1", "title": "Web Development", "description": "Website modern dan responsif."},
+  {"id": "2", "title": "Mobile App", "description": "Aplikasi iOS dan Android yang user-friendly."},
+  {"id": "3", "title": "UI/UX Design", "description": "Desain antarmuka intuitif dan estetis."}
 ]

@@ -1,33 +1,26 @@
 "use server"
-
 import { supabase } from '@/lib/supabase'
+import { z } from 'zod'
+import { revalidatePath } from 'next/cache'
+
+const ContactSchema = z.object({
+  name: z.string().min(2, "Nama minimal 2 karakter").max(50, "Nama maksimal 50 karakter"),
+  email: z.string().email("Format email tidak valid"),
+  message: z.string().min(10, "Pesan minimal 10 karakter").max(500, "Pesan maksimal 500 karakter"),
+})
 
 export async function submitContact(prevState, formData) {
-  const name = formData.get('name')
-  const email = formData.get('email')
-  const message = formData.get('message')
+  const result = ContactSchema.safeParse(Object.fromEntries(formData.entries()))
+  if (!result.success) return { errors: result.error.flatten().fieldErrors }
 
-  // Validasi: pastikan tidak ada field kosong
-  if (!name || !email || !message) {
-    return { error: "Semua field wajib diisi." }
-  }
+  const { error } = await supabase.from('contacts').insert([result.data])
+  if (error) return { serverError: "Gagal menyimpan data ke database." }
 
-  try {
-    // Insert ke Supabase
-    const { data, error } = await supabase
-      .from('contacts')
-      .insert([
-        { name, email, message }
-      ])
-      
-    if (error) {
-      console.error("Supabase insert error:", error)
-      return { error: "Terjadi kesalahan saat menyimpan data. Pastikan konfigurasi Supabase Anda benar." }
-    }
+  revalidatePath('/admin')
+  return { success: true, message: "Pesan Anda berhasil dikirim!" }
+}
 
-    return { success: true, message: "Pesan Anda berhasil dikirim! Tim kami akan segera merespons." }
-  } catch (err) {
-    console.error("Action error:", err)
-    return { error: "Terjadi kesalahan pada server." }
-  }
+export async function deleteContact(id) {
+  await supabase.from('contacts').delete().eq('id', id)
+  revalidatePath('/admin')
 }
