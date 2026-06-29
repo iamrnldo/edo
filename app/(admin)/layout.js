@@ -1,3 +1,4 @@
+import "../globals.css";
 import { ThemeProvider } from '@/components/ThemeProvider';
 import Link from 'next/link';
 import ThemeToggle from '@/components/ThemeToggle';
